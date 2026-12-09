@@ -1,4 +1,4 @@
-const pkg = require('./lib/prisma.js')
+const pkg = require('../lib/prisma.js')
 const { prisma } = pkg;
 
 async function main() {
@@ -7,6 +7,7 @@ async function main() {
     data: {
       name: "Alice",
       email: "alice@prisma.io",
+      password:'1111111111',
       posts: {
         create: {
           title: "Hello World",

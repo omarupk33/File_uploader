@@ -1,17 +1,50 @@
+require('dotenv').config();
+
 const {app} = require('./lib/prisma.js')
+const loginRoute = require('./routes/loginRoute')
+const registerRoute = require('./routes/registerRoute')
+const express = require('express')
 
 
+// View engine and middleware
 app.set('view engine', 'ejs');
+app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res, next)=>{
-    res.send('index')
+      res.render('index');
 })
 
-app.listen(3000, (err)=>{
+app.use('/login', loginRoute)
+app.use('/register', registerRoute)
+// app.get('/logout', (req, res, next)=>{
+//     req.logOut((err)=>{
+//         if(err){
+//             throw Error(`Logout Error: ${err}`)
+//         }
+//         res.redirect('/')
+//     })
+// })
 
-if(err){
-    console.log(err)
-}
 
-console.log('Listening on port 3000')
+
+// app.get('/protected', async (req, res, next)=>{
+//     if(req.isAuthenticated && res.user){
+//     const haveMemberShip = await db.isSpecialMember(req.user.firstname)
+//     if(haveMemberShip){
+//         res.render('protected')
+//         return
+//     }
+//     }
+
+//     res.send('You don not have a membership')
+// })
+
+
+
+
+app.listen(process.env.PORT, (err)=>{
+    if(err){
+        throw Error(err)
+    }
+    console.log(`Server running on Port: ${process.env.PORT}`)
 })
