@@ -14,7 +14,7 @@ const authenticateUser = async(email, password, done) => {
       console.log("Strategy working")
       try {
 
-      const member = prisma.user.findUnique({
+      const member = db.findUser({
         where:{email: email}
       })
 
@@ -47,7 +47,7 @@ passport.serializeUser((member, done) => {
 passport.deserializeUser(async (email, done) => {
   try {
 
-      const member = prisma.user.findUnique({
+      const member = db.findUnique({
         where:{email: email}
       })
 

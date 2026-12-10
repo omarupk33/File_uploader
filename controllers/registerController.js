@@ -1,26 +1,19 @@
 const bcrypt = require("bcryptjs");
-const pkg = require('../lib/prisma.js')
-const { prisma } = pkg;
+const db = require('../db/queries')
+
 const { body, validationResult } = require('express-validator');
 
 
 // Work on this and change things here and there
 const validateRegister = [
-    // Username: remove spaces, ensure it's not empty and at least 3 chars
-    body('firstname')
+    body('name')
       .trim()
-      .notEmpty().withMessage('Firstname is required.')
-      .isLength({ min: 3 }).withMessage('Username must be at least 3 characters long.')
-      .escape(),
-    body('lastname')
-      .trim()
-      .notEmpty().withMessage('Lastname is required.')
+      .notEmpty().withMessage('name is required.')
       .isLength({ min: 3 }).withMessage('Username must be at least 3 characters long.').escape(),
-    // Email: verify format and normalize (e.g., lowercase)
     body('email')
       .isEmail().withMessage('Please enter a valid email address.')
       .custom(async value => {
-        const user = findMemberByEmail(value)
+        const user = db.findUser(value)
         if (value === user.email) {
           throw new Error('We have two users having the same email');
         }
@@ -49,10 +42,10 @@ async function registerControllerPost(req, res, next){
     }
 
     try{
-    const {firstname, lastname, email, password} = req.body
+    const {name, email, password} = req.body
 
     const hashedPassword =  await bcrypt.hash(password, 10)
-    registerUser(firstname, lastname, email, hashedPassword)
+    db.addUser(name, email, hashedPassword)
     
     res.redirect('/')
     }

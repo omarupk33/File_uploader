@@ -1,7 +1,4 @@
-const pkg = require('../lib/prisma.js')
-const { prisma } = pkg;
 const { body, validationResult } = require('express-validator');
-const bcrypt = require("bcryptjs");
 
 
 
