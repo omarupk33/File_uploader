@@ -1,6 +1,5 @@
 const bcrypt = require('bcryptjs')
-const pkg = require('./lib/prisma.js')
-const { prisma } = pkg;
+const db = require('./db/queries')
 const LocalStrategy = require('passport-local').Strategy
 
 
@@ -14,16 +13,14 @@ const authenticateUser = async(email, password, done) => {
       console.log("Strategy working")
       try {
 
-      const member = db.findUser({
-        where:{email: email}
-      })
+      const member = await db.findUser(email)
 
         
         if (!member) {
           console.log("Incorrect email")
           return done(null, false, { message: "Incorrect email" })
         }
-
+        
         const isMatch = await bcrypt.compare(password, member.password);
 
         if (!isMatch) {
@@ -47,9 +44,7 @@ passport.serializeUser((member, done) => {
 passport.deserializeUser(async (email, done) => {
   try {
 
-      const member = db.findUnique({
-        where:{email: email}
-      })
+      const member = db.findUser(email)
 
     done(null, member)
   } catch(err) {

@@ -7,7 +7,6 @@ const {loginControllerGet, validateErrors, validateLogin} = require('../controll
 router.get('/', loginControllerGet)
 
 
-
 router.post('/', validateLogin, validateErrors, passport
     .authenticate("local", {
     successRedirect: "/",

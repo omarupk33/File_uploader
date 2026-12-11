@@ -1,14 +1,19 @@
 require('dotenv').config();
-
+const passport = require('passport');
+const initializePassport = require('./passport');
 const {app} = require('./lib/prisma.js')
 const loginRoute = require('./routes/loginRoute')
 const registerRoute = require('./routes/registerRoute')
 const express = require('express')
 
-
-// View engine and middleware
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
+
+
+initializePassport(passport)
+
+app.use(passport.initialize());
+app.use(passport.session());
 
 app.get('/', (req, res, next)=>{
       res.render('index');
