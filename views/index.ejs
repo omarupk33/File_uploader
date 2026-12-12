@@ -6,6 +6,11 @@
 
 </head>
 <body>
-  Hello
+ 
+  <% if(user){%>
+  <h1>Hello <%= user.name%></h1>
+  <%}%>
+  
+  <h1>Hello</h1>
 </body>
 </html>

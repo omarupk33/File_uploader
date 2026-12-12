@@ -5,7 +5,7 @@ const {app} = require('./lib/prisma.js')
 const loginRoute = require('./routes/loginRoute')
 const registerRoute = require('./routes/registerRoute')
 const express = require('express')
-
+const db = require('./db/queries.js')
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 
@@ -32,17 +32,17 @@ app.use('/register', registerRoute)
 
 
 
-// app.get('/protected', async (req, res, next)=>{
-//     if(req.isAuthenticated && res.user){
-//     const haveMemberShip = await db.isSpecialMember(req.user.firstname)
-//     if(haveMemberShip){
-//         res.render('protected')
-//         return
-//     }
-//     }
+app.get('/protected', async (req, res, next)=>{
+    if(req.isAuthenticated && res.user){
+    const isLogged = await db.findUser(req.user.email)
+    if(isLogged){
+        res.render('protected')
+        return
+    }
+    }
 
-//     res.send('You don not have a membership')
-// })
+    res.send('You are not logged in dawg')
+})
 
 
 
