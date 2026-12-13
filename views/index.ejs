@@ -9,8 +9,20 @@
  
   <% if(user){%>
   <h1>Hello <%= user.name%></h1>
-  <%}%>
+
   
-  <h1>Hello</h1>
+<form action="/stats" enctype="multipart/form-data" method="post">
+  <div class="form-group">
+    <input type="file" class="form-control-file" name="uploaded_file">
+    <input type="text" class="form-control" placeholder="Number of speakers" name="nspeakers">
+    <input type="submit" value="Get me the stats!" class="btn btn-default">
+  </div>
+</form>
+
+
+  <%}else{ %>
+  <h1>Hello Stranger</h1> 
+  <h2>Sign in so you can upload</h2>
+  <%}%>
 </body>
 </html>

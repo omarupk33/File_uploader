@@ -15,8 +15,11 @@ initializePassport(passport)
 app.use(passport.initialize());
 app.use(passport.session());
 
-app.get('/', (req, res, next)=>{
-      res.render('index');
+
+const uploadMiddleware = upload.fields([{ name: 'avatar', maxCount: 1 }, { name: 'gallery', maxCount: 8 }])
+app.get('/', uploadMiddleware,async(req, res, next)=>{
+        const user = await req.user
+      res.render('index', {user: user});
 })
 
 app.use('/login', loginRoute)
@@ -32,15 +35,15 @@ app.use('/register', registerRoute)
 
 
 
-app.get('/protected', async (req, res, next)=>{
-    if(req.isAuthenticated && res.user){
-    const isLogged = await db.findUser(req.user.email)
-    if(isLogged){
-        res.render('protected')
+app.get('/upload', async (req, res, next)=>{
+    
+    const user = await req.user
+    
+    if(user){
+        res.send('protected')
         return
     }
-    }
-
+    
     res.send('You are not logged in dawg')
 })
 
