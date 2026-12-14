@@ -15,9 +15,27 @@ model Session {
 }
 
 model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
-  name  String?
-  password String
+  id         Int         @id @default(autoincrement())
+  email      String      @unique
+  name       String?
+  password   String
+  mainFolder mainFolder?
 }
 
+model mainFolder {
+  name      String   @unique
+  folder    String[] @default([])
+  userEmail String   @unique
+  email     User     @relation(fields: [userEmail], references: [email])
+}
+
+model Folder {
+  name   String   @unique
+  file   String[] @default([])
+  folder String[] @default([])
+}
+
+model File {
+  name    String @unique
+  content String
+}

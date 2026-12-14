@@ -4,6 +4,9 @@ const initializePassport = require('./passport');
 const {app} = require('./lib/prisma.js')
 const loginRoute = require('./routes/loginRoute')
 const registerRoute = require('./routes/registerRoute')
+const folderRoute = require('./routes/folderRoute')
+
+
 const express = require('express')
 const db = require('./db/queries.js')
 app.set('view engine', 'ejs');
@@ -16,22 +19,20 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 
-const uploadMiddleware = upload.fields([{ name: 'avatar', maxCount: 1 }, { name: 'gallery', maxCount: 8 }])
-app.get('/', uploadMiddleware,async(req, res, next)=>{
-        const user = await req.user
-      res.render('index', {user: user});
-})
+
 
 app.use('/login', loginRoute)
 app.use('/register', registerRoute)
-// app.get('/logout', (req, res, next)=>{
-//     req.logOut((err)=>{
-//         if(err){
-//             throw Error(`Logout Error: ${err}`)
-//         }
-//         res.redirect('/')
-//     })
-// })
+app.use('/folder', folderRoute)
+
+app.get('/logout', (req, res, next)=>{
+    req.logOut((err)=>{
+        if(err){
+            throw Error(`Logout Error: ${err}`)
+        }
+        res.redirect('/')
+    })
+})
 
 
 

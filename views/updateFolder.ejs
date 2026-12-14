@@ -8,7 +8,14 @@
         Update Folder
     </h1>
 
-    <form action="/folder" method="POST">
+    <form action="/folder/update" method="POST">
+    Folder Name:
+    <br><input type="text" name="name">
+    <br>Target Location:
+    <br><select name="location" id="location">
+    <option value="">...</option>
+    </select>
+    <br><br><input type="submit" value="Submit">
     </form>
 
 </body>

@@ -3,6 +3,8 @@ const pkg = require('../lib/prisma.js')
 const { prisma } = pkg;
 
 
+// Maybe we need to add a model that connects the 
+
 async function addUser(name, email, password){
 await prisma.user.create({
     data: {
