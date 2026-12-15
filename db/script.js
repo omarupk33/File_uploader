@@ -4,12 +4,21 @@ const { prisma } = pkg;
 async function main(){
   // Create a new user with a post
   const user = await prisma.user.create({
-    data: {
-      name: "Alice",
-      email: "alice@prisma.io",
+    data:{
+      name: "Jessie",
+      email: "jessie@prisma.io",
       password:'1111111111',
+      mainFolder:{
+        create:{
+          name: 'jessie'
+        }
+      }
     },
-  });
+    include:{
+      mainFolder: true,
+    }
+  })
+
   console.log("Created user:", user);
 
   // Fetch all users with their posts
