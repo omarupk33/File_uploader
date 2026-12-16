@@ -34,16 +34,17 @@ async function findUser(email){
 }
 
 
-async function findMainFolder(email){
+async function findMainFolder(name, email){
     const mainFolder = await prisma.mainFolder.findUnique({
-        where:{email: email}
+        where:{name: name, userEmail:email}
       })
 
     return mainFolder
 }
 
+// Folders
 
-async function createFolder(parentName, name){
+async function createFolder(name, parentName){
     const folder = await prisma.folder.create({
         data:{
           name:name
@@ -63,23 +64,20 @@ async function createFolder(parentName, name){
       where:{name:parentName}
     })
 
-    parent.folder.push()
+    parent.folder.push(folder)    
 }
 
 
-async function createFolder(parentName, name){
-    const file = await prisma.file.create({
-        data:{
-          name:name
-        }
-      })
+
+
+async function  deleteFolder(name, parentName){
     
-    const mainFolder = await prisma.mainFolder.findUnique({
-      where:{name:parentName}
-    })
+    const mainFolder = await prisma.mainFolder.
+    findUnique({where:{name:parentName}})
     
     if(mainFolder){
-      mainFolder.folder.push(folder)
+      mainFolder.folder = mainFolder.folder.
+      filter(folder => folder.name !== name)
       return
     }
 
@@ -87,16 +85,56 @@ async function createFolder(parentName, name){
       where:{name:parentName}
     })
 
-    parent.file.push()
+    parent.folder = parent.folder.
+    filter(folder => folder.name !== name)
 }
 
 
-async function addToFolder(email){
-    await prisma.mainFolder.findUnique({
-        where:{email: email}
+
+async function  updateFolder(oldFolder, newFolder, parentName){
+  await deleteFolder(oldFolder, parentName)
+  await createFolder(newFolder, parentName)
+}
+
+
+
+// Files
+
+async function createFile(name, parentName){
+    const file = await prisma.file.create({
+        data:{
+          name:name
+        }
       })
+    
+    const parent = await prisma.folder.findUnique({
+      where:{name:parentName}
+    })
+
+    parent.file.push(file)
 }
 
 
 
-module.exports = {addUser, findUser, findMainFolder}
+async function  deleteFile(name, parentName){
+    
+    const parent = await prisma.folder.findUnique({
+      where:{name: parentName}
+    })
+
+    parent.file = parent.file.filter((file => file.name !== name))
+}
+
+
+
+async function  updateFile(oldFile, newFile, parentName){
+
+   await deleteFile(oldFile, parentName)
+   await createFile(newFile, parentName)
+}
+
+
+module.exports = {addUser, findUser, findMainFolder,
+  createFolder, createFile, deleteFile, 
+  deleteFolder, updateFile, updateFolder
+}

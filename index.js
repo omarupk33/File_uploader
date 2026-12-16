@@ -15,6 +15,7 @@ app.use(express.urlencoded({ extended: true }));
 
 initializePassport(passport)
 
+
 app.use(passport.initialize());
 app.use(passport.session());
 
@@ -32,6 +33,13 @@ app.get('/logout', (req, res, next)=>{
         }
         res.redirect('/')
     })
+})
+
+
+app.get('/', async(req, res, next)=>{
+
+    res.render('index', {user: await req.user})
+
 })
 
 

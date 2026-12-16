@@ -1,11 +1,16 @@
 const {Router} = require('express')
 const router = Router()
+const db  = require('../db/queries')
 const multer  = require('multer')
 const upload = multer({ dest: 'uploads/' })
 
-
-router.get('/', (req, res, next)=>{
-      res.render('folder', {mainFolder: {}})
+// req.user is undefined
+router.get('/', async(req, res, next)=>{
+      const name = await req.user.name
+      const email = await req.user.email
+      console.log(name)
+      const mainFolder = await db.findMainFolder(name, email)
+      res.render('folder', {mainFolder: mainFolder})
 })
 
 // const uploadMiddleware = upload.fields([{ name: 'avatar', maxCount: 1 },
