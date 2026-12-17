@@ -6,10 +6,9 @@ const upload = multer({ dest: 'uploads/' })
 
 // req.user is undefined
 router.get('/', async(req, res, next)=>{
-      const name = await req.user.name
-      const email = await req.user.email
-      console.log(name)
-      const mainFolder = await db.findMainFolder(name, email)
+      const user = await req.user
+
+      const mainFolder = await db.findMainFolder(user.name)
       res.render('folder', {mainFolder: mainFolder})
 })
 
@@ -23,19 +22,26 @@ router.get('/', async(req, res, next)=>{
 
 // Add links in the folder route to get to them
 router.get('/create', async(req, res, next)=>{
-
-      res.render('createFolder')
+      const user = await req.user
+      res.render('createFolder', {user: user})
 })
 
 
 router.get('/update', async(req, res, next)=>{
-      res.render('updateFolder')
+      const user = await req.user
+      res.render('updateFolder', {user:user})
 })
 
 
 
 router.post('/create', async(req, res, next)=>{
+      
+      const {name, location} = req.body
 
+      console.log(name)
+      console.log(location)
+
+      // db.createFolder(name, location)
       res.redirect('/folder')
 })
 

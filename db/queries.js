@@ -34,9 +34,9 @@ async function findUser(email){
 }
 
 
-async function findMainFolder(name, email){
+async function findMainFolder(searchName){
     const mainFolder = await prisma.mainFolder.findUnique({
-        where:{name: name, userEmail:email}
+        where:{name: searchName}
       })
 
     return mainFolder
@@ -45,27 +45,55 @@ async function findMainFolder(name, email){
 // Folders
 
 async function createFolder(name, parentName){
-    const folder = await prisma.folder.create({
+    const newFolder = await prisma.folder.create({
         data:{
-          name:name
+          name:name,
         }
       })
     
     const mainFolder = await prisma.mainFolder.findUnique({
       where:{name:parentName}
     })
-    
-    if(mainFolder){
-      mainFolder.folder.push(folder)
-      return
-    }
-
+  
     const parent = await prisma.folder.findUnique({
       where:{name:parentName}
     })
 
-    parent.folder.push(folder)    
+
+      await prisma.mainFolder.update({
+        where: { name: parentName },
+        data: {
+          folder: {
+            push: name
+          },
+        }})
+
+
+
+    await prisma.folder.update({
+      where: { name: parentName },
+      data: {
+        folder: {
+          push: name
+        },
+  }})
+
+    
+
+
+
+// How to add to a list in prisma
+// await prisma.user.update({
+//   where: { id: 1 },
+//   data: {
+//     tags: {
+//       push: "developer", // Or pass an array: ["developer", "admin"]
+//     },
+//   },
+
 }
+
+
 
 
 
