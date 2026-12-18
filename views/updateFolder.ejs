@@ -13,9 +13,16 @@
     <br><input type="text" name="name">
     <br>Target Location:
     <br><select name="location" id="location">
-    <option value="">...</option>
+    <% for(folder of allFolders){%>
+    <option value="<%=folder%>"><%=folder%></option>
+    <%}%>
     </select>
     <br><br><input type="submit" value="Submit">
+    </form>
+
+    <form action="/folder/delete" method="POST">
+        Delete:
+    <br><input type="submit" value="Delete">
     </form>
 
 </body>

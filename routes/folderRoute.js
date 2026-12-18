@@ -23,7 +23,8 @@ router.get('/', async(req, res, next)=>{
 // Add links in the folder route to get to them
 router.get('/create', async(req, res, next)=>{
       const user = await req.user
-      res.render('createFolder', {user: user})
+      const allFolders = await db.allFolders(user.name)
+      res.render('createFolder', {allFolders: allFolders})
 })
 
 
@@ -37,11 +38,7 @@ router.get('/update', async(req, res, next)=>{
 router.post('/create', async(req, res, next)=>{
       
       const {name, location} = req.body
-
-      console.log(name)
-      console.log(location)
-
-      // db.createFolder(name, location)
+      db.createFolder(name, location)
       res.redirect('/folder')
 })
 
@@ -49,6 +46,7 @@ router.post('/create', async(req, res, next)=>{
 router.post('/update', async(req, res, next)=>{
       res.redirect('/folder')
 })
+
 
 
 // Make it a button instead of a route

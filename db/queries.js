@@ -45,7 +45,8 @@ async function findMainFolder(searchName){
 // Folders
 
 async function createFolder(name, parentName){
-    const newFolder = await prisma.folder.create({
+
+    await prisma.folder.create({
         data:{
           name:name,
         }
@@ -55,11 +56,9 @@ async function createFolder(name, parentName){
       where:{name:parentName}
     })
   
-    const parent = await prisma.folder.findUnique({
-      where:{name:parentName}
-    })
 
-
+    
+      if(mainFolder){
       await prisma.mainFolder.update({
         where: { name: parentName },
         data: {
@@ -67,30 +66,18 @@ async function createFolder(name, parentName){
             push: name
           },
         }})
+      }
 
 
-
-    await prisma.folder.update({
-      where: { name: parentName },
-      data: {
-        folder: {
-          push: name
-        },
-  }})
-
-    
-
-
-
-// How to add to a list in prisma
-// await prisma.user.update({
-//   where: { id: 1 },
-//   data: {
-//     tags: {
-//       push: "developer", // Or pass an array: ["developer", "admin"]
-//     },
-//   },
-
+      else{
+        await prisma.folder.update({
+          where: { name: parentName },
+          data: {
+            folder: {
+              push: name
+            },    
+        }})
+      }
 }
 
 
@@ -162,7 +149,26 @@ async function  updateFile(oldFile, newFile, parentName){
 }
 
 
+async function allFolders(parentName){
+
+  let all = [parentName]
+
+
+
+  let allNestedFolders = await prisma.folder.findMany()
+
+  allNestedFolders.forEach(f =>{
+    all.push(f.name)
+  })
+
+  return all
+} 
+
 module.exports = {addUser, findUser, findMainFolder,
   createFolder, createFile, deleteFile, 
-  deleteFolder, updateFile, updateFolder
+  deleteFolder, updateFile, updateFolder,
+  allFolders
 }
+
+
+

@@ -13,7 +13,9 @@
     <br><input type="text" name="name">
     <br>Target Location:
     <br><select name="location" id="location">
-        <option value=""><%= user.name%></option>
+    <% for(folder of allFolders){%>
+    <option value="<%=folder%>"><%=folder%></option>
+    <%}%>
     </select>
     <br><br><input type="submit" value="Submit">
     </form>
