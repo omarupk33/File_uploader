@@ -84,31 +84,52 @@ async function createFolder(name, parentName){
 
 
 
+// Check out before use
+async function  deleteFolder(name, newParent){
 
-async function  deleteFolder(name, parentName){
-    
-    const mainFolder = await prisma.mainFolder.
-    findUnique({where:{name:parentName}})
-    
-    if(mainFolder){
-      mainFolder.folder = mainFolder.folder.
-      filter(folder => folder.name !== name)
-      return
-    }
-
-    const parent = await prisma.folder.findUnique({
-      where:{name:parentName}
+    const parentFolder = await prisma.folder.findUnique({
+      where:{name:name}
     })
 
-    parent.folder = parent.folder.
-    filter(folder => folder.name !== name)
+  await prisma.folder.update({
+    where: { name: newParent },
+    data: {
+      folder: {
+        push: parentFolder.folder
+      },    
+  }})
+
+
+    await prisma.folder.update({
+    where: { name: newParent },
+    data: {
+      file: {
+        push: parentFolder.file
+      },    
+  }})
+
+    
+  await prisma.folder.delete({
+    where: {
+      name: name,
+    },
+  });
+
 }
 
 
 
-async function  updateFolder(oldFolder, newFolder, parentName){
-  await deleteFolder(oldFolder, parentName)
-  await createFolder(newFolder, parentName)
+async function  updateFolder(newName, newLocation){
+
+    await prisma.folder.update({
+    where: { name: newParent },
+    data: {
+      na
+      folder: {
+        push: parentFolder.folder
+      },    
+  }})
+
 }
 
 

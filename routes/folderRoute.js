@@ -28,9 +28,11 @@ router.get('/create', async(req, res, next)=>{
 })
 
 
+
 router.get('/update', async(req, res, next)=>{
       const user = await req.user
-      res.render('updateFolder', {user:user})
+      const allFolders = await db.allFolders(user.name)
+      res.render('updateFolder', {allFolders: allFolders})
 })
 
 
@@ -43,7 +45,11 @@ router.post('/create', async(req, res, next)=>{
 })
 
 // Add previously added context to the inputs
+// My work currently here
 router.post('/update', async(req, res, next)=>{
+      const {oldFolder, newFolder} = req.body
+
+      db.updateFolder()
       res.redirect('/folder')
 })
 
