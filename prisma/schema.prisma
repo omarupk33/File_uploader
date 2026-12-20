@@ -23,17 +23,20 @@ model User {
 }
 
 model mainFolder {
-  name      String   @unique
-  folder    String[] @default([])
-  email     User     @relation(fields: [userEmail], references: [email])
-  userEmail String   @unique
- 
+  name          String   @unique
+  folder        String[] @default([])
+  email         User     @relation(fields: [userEmail], references: [email])
+  userEmail     String   @unique
+  subFolder     Folder   @relation(fields: [subFolderName], references: [name])
+  subFolderName String   @unique
 }
 
 model Folder {
-  name   String   @unique
-  file   String[] @default([])
-  folder String[] @default([])
+  name       String      @unique
+  file       String[]    @default([])
+  folder     String[]    @default([])
+  parentName String
+  mainFolder mainFolder?
 }
 
 model File {

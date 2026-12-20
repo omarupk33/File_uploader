@@ -3,7 +3,7 @@ const pkg = require('../lib/prisma.js')
 const { prisma } = pkg;
 
 
-// Maybe we need to add a model that connects the 
+// Change all qeuries that have relations between mainFolder and subFolders 
 
 async function addUser(name, email, password){
 
@@ -46,9 +46,10 @@ async function findMainFolder(searchName){
 
 async function createFolder(name, parentName){
 
-    await prisma.folder.create({
+    const createdFolder = await prisma.folder.create({
         data:{
           name:name,
+          parentName: parentName
         }
       })
     
@@ -56,7 +57,6 @@ async function createFolder(name, parentName){
       where:{name:parentName}
     })
   
-
     
       if(mainFolder){
       await prisma.mainFolder.update({
@@ -87,7 +87,7 @@ async function createFolder(name, parentName){
 // Check out before use
 async function  deleteFolder(name, newParent){
 
-    const parentFolder = await prisma.folder.findUnique({
+    const deleteFolder = await prisma.folder.findUnique({
       where:{name:name}
     })
 
@@ -95,7 +95,7 @@ async function  deleteFolder(name, newParent){
     where: { name: newParent },
     data: {
       folder: {
-        push: parentFolder.folder
+        push: deleteFolder.folder
       },    
   }})
 
@@ -104,7 +104,7 @@ async function  deleteFolder(name, newParent){
     where: { name: newParent },
     data: {
       file: {
-        push: parentFolder.file
+        push: deleteFolder.file
       },    
   }})
 
@@ -118,18 +118,52 @@ async function  deleteFolder(name, newParent){
 }
 
 
+// change this function
+async function updateFolder(oldName, newName, newParent){
 
-async function  updateFolder(newName, newLocation){
+    const updatedFolder = await prisma.folder.findUnique({
+      where:{name:oldName}
+    }) 
+
+    const mainFolder = await prisma.mainFolder.findUnique({
+    where:{name: updatedFolder.parentName}
+    })
+
+  
+    if(mainFolder){
+
+    mainFolder.folder[mainFolder.folder.indexOf(oldName)] = newName
+    
+    await prisma.mainFolder.update({
+      where: { name: updatedFolder.parentName },
+      data: {
+        folder: {
+          set: mainFolder.folder
+        },
+
+      }})
+    }
+
+
+
+// didn't update yet
+    // else{
+    //   await prisma.folder.update({
+    //     where: {name: updatedFolder.parentName},
+    //     data: {
+    //       folder: {
+    //         push: name
+    //       },    
+    //   }})
+    // }
+
 
     await prisma.folder.update({
-    where: { name: newParent },
-    data: {
-      na
-      folder: {
-        push: parentFolder.folder
-      },    
-  }})
-
+      where:{name:oldName}, 
+      data: {
+        parentName:newParent,
+        name:newName  
+    }})
 }
 
 
@@ -170,9 +204,9 @@ async function  updateFile(oldFile, newFile, parentName){
 }
 
 
-async function allFolders(parentName){
+async function allFolders(mainFolder){
 
-  let all = [parentName]
+  let all = mainFolder ? [mainFolder]: []
 
 
 
@@ -184,6 +218,7 @@ async function allFolders(parentName){
 
   return all
 } 
+
 
 module.exports = {addUser, findUser, findMainFolder,
   createFolder, createFile, deleteFile, 

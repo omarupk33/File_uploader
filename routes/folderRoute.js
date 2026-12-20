@@ -47,9 +47,9 @@ router.post('/create', async(req, res, next)=>{
 // Add previously added context to the inputs
 // My work currently here
 router.post('/update', async(req, res, next)=>{
-      const {oldFolder, newFolder} = req.body
+      const {oldName, newName, newLocation} = req.body
 
-      db.updateFolder()
+      await db.updateFolder(oldName, newName, newLocation)
       res.redirect('/folder')
 })
 

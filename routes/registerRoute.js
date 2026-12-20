@@ -6,7 +6,7 @@ const {registerControllerPost, registerControllerGet,validateRegister} = require
 
 
 
-router.get('/', registerControllerGet )
+router.get('/', registerControllerGet)
 router.post('/', validateRegister, registerControllerPost)
 
 module.exports = router
