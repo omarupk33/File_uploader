@@ -22,8 +22,9 @@
 
     <br>New Location:
     <br><select name="newLocation" id="newLocation">
+        <option value="<%=user.name%>"> <%=user.name%> </option>
     <% for(folder of allFolders){%>
-    <option value="<%=folder%>"><%=folder%></option>
+    <option value="<%=folder.id%>"><%=folder.name%></option>
     <%}%>
     </select>
     <br><br><input type="submit" value="Submit">

@@ -23,16 +23,17 @@ router.get('/', async(req, res, next)=>{
 // Add links in the folder route to get to them
 router.get('/create', async(req, res, next)=>{
       const user = await req.user
-      const allFolders = await db.allFolders(user.name)
-      res.render('createFolder', {allFolders: allFolders})
+      const allFolders = await db.allFolders()
+      res.render('createFolder', {allFolders: allFolders, user:user})
 })
 
 
 
 router.get('/update', async(req, res, next)=>{
       const user = await req.user
-      const allFolders = await db.allFolders(user.name)
-      res.render('updateFolder', {allFolders: allFolders})
+      const allFolders = await db.allFolders()
+
+      res.render('updateFolder', {allFolders: allFolders, user: user})
 })
 
 

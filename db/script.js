@@ -8,14 +8,14 @@ async function main(){
       name: "Jessie",
       email: "jessie@prisma.io",
       password:'1111111111',
-      mainFolder:{
+      MainFolder:{
         create:{
           name: 'jessie'
         }
       }
     },
     include:{
-      mainFolder: true,
+      MainFolder: true,
     }
   })
 

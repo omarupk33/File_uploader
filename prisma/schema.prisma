@@ -19,27 +19,34 @@ model User {
   email      String      @unique
   name       String?
   password   String
-  mainFolder mainFolder?
+  MainFolder MainFolder?
 }
 
-model mainFolder {
-  name          String   @unique
-  folder        String[] @default([])
-  email         User     @relation(fields: [userEmail], references: [email])
-  userEmail     String   @unique
-  subFolder     Folder   @relation(fields: [subFolderName], references: [name])
-  subFolderName String   @unique
+model MainFolder {
+  name       String   @unique
+  email      User     @relation(fields: [userEmail], references: [email])
+  userEmail  String   @unique
+  subFolders Folder[]
+  Files      File[]
 }
 
 model Folder {
-  name       String      @unique
-  file       String[]    @default([])
-  folder     String[]    @default([])
-  parentName String
-  mainFolder mainFolder?
+  id             Int         @id @default(autoincrement())
+  name           String      @unique
+  Files          File[]
+  parentId       Int?
+  parentFolder   Folder?     @relation("FolderHierarchy", fields: [parentId], references: [id])
+  subFolders     Folder[]    @relation("FolderHierarchy")
+  MainFolder     MainFolder? @relation(fields: [MainFolderName], references: [name])
+  MainFolderName String?
 }
 
 model File {
   name    String @unique
   content String
+
+  MainFolderName String?
+  MainFolder     MainFolder? @relation(fields: [MainFolderName], references: [name])
+  parentId       Int?
+  parentFolder   Folder?     @relation(fields: [parentId], references: [id])
 }
