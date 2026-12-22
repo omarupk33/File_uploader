@@ -13,7 +13,7 @@
     <br>Folder to update:
     <br><select name="oldName" id="oldName">
     <% for(folder of allFolders){%>
-    <option value="<%=folder%>"><%=folder%></option>
+    <option value="<%=folder.name%>"><%=folder.name%></option>
     <%}%>
     </select>
 
@@ -29,6 +29,24 @@
     </select>
     <br><br><input type="submit" value="Submit">
     </form>
+
+    <form action="/folder/update/delete" method="POST">
+        <br>Folder to delete:
+        <br><select name="deleteFolder" id="deleteFolder">
+        <% for(folder of allFolders){%>
+        <option value="<%=folder.name%>"><%=folder.name%></option>
+        <%}%>
+        </select>
+        <br>New Location For Nested Folders:
+        <br><select name="nestedNewLocation" id="nestedNewLocation">
+            <option value="<%=user.name%>"> <%=user.name%> </option>
+        <% for(folder of allFolders){%>
+        <option value="<%=folder.id%>"><%=folder.name%></option>
+        <%}%>
+        </select>
+        <input type="submit" value="Delete Folder">
+    </form>
+
 
 </body>
 </html>

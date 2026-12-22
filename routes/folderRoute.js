@@ -55,9 +55,9 @@ router.post('/update', async(req, res, next)=>{
 })
 
 
-
-// Make it a button instead of a route
-router.post('/delete', async(req, res, next)=>{
+router.post('/update/delete', async(req, res, next)=>{
+      const {deleteFolder, nestedNewLocation} = req.body
+      await db.deleteFolder(deleteFolder, nestedNewLocation)
        res.redirect('/folder')
 })
 

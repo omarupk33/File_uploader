@@ -109,43 +109,53 @@ async function updateFolder(oldName, newName, newParent){
 
 
 // Check out before use
-async function  deleteFolder(name, newParent){
+async function  deleteFolder(name, nestedLocation){
+
+
+
+    const deletingFolder = await prisma.folder.findUnique({
+      where:{name: name}
+    })
+
+    const mainFolder = await prisma.mainFolder.findUnique({
+      where:{name: nestedLocation}
+    })
+
+    // Focus here tomorrow
+
+    if(mainFolder){
+    await prisma.folder.updateMany({
+      where:{parentId: deletingFolder.parentId},
+      data:{
+        MainFolderName: nestedLocation 
+      }
+    })
+
+    } else{
+      await prisma.folder.updateMany({
+        where:{parentId:  deletingFolder.parentId},
+        data:{
+          parentId: nestedLocation
+        }
+      })
+  }
+
 
     await prisma.folder.update({
         where:{name: name},
-        data: {name:newName,
+        data: {
           parentFolder: {disconnect:true},
-          MainFolder: {disconnect:true}
+          MainFolder: {disconnect:true},
+
         }
       })
+
 
     await prisma.folder.delete({
         where:{name: name},
       })
 
 }
-
-
-
-// // didn't update yet
-//     // else{
-//     //   await prisma.folder.update({
-//     //     where: {name: updatedFolder.parentName},
-//     //     data: {
-//     //       folder: {
-//     //         push: name
-//     //       },    
-//     //   }})
-//     // }
-
-
-//     await prisma.folder.update({
-//       where:{name:oldName}, 
-//       data: {
-//         parentName:newParent,
-//         name:newName  
-//     }})
-// }
 
 
 
