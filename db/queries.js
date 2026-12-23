@@ -46,29 +46,23 @@ async function findMainFolder(searchName){
 // Folders
 
 
-async function createFolder(name, parentFolder){
+async function createFolder(name, parentFolder, mainFolder){
 
-    const mainFolder = await prisma.mainFolder.findUnique({
-      where:{name: parentFolder}
-    })
+  if(parentFolder !== mainFolder){
 
-    if(mainFolder){
-    await prisma.folder.create({
-        data:{
-          name: name,
-          MainFolderName: parentFolder
-        }
-      })
-    } else{
-
-        await prisma.folder.create({
-        data:{
-          name: name,
-          parentId: Number(parentFolder)
-        }
-      }) 
-  }
-
+  await prisma.folder.create({
+  data:{
+    name: name,
+    parentId: Number(parentFolder),
+    MainFolderName: mainFolder
+  }})
+} else {
+  await prisma.folder.create({
+  data:{
+    name: name,
+    MainFolderName: mainFolder
+  }})
+}
 
 
 }
@@ -81,30 +75,17 @@ async function updateFolder(oldName, newName, newParent){
         where:{name: oldName},
         data: {name:newName,
           parentFolder: {disconnect:true},
-          MainFolder: {disconnect:true  }
         }
       })
 
 
-    const mainFolder = await prisma.mainFolder.findUnique({
-      where:{name: newParent}
-    })
-
-    if(mainFolder){
-    await prisma.folder.update({
-        where:{name: newName},
-        data: {
-          MainFolderName: newParent
-        }
-      })
-    } else{
     await prisma.folder.update({
         where:{name: newName},
         data: {
           parentId: Number(newParent)
         }
     }) 
-  }
+  
 }
 
 
@@ -112,41 +93,15 @@ async function updateFolder(oldName, newName, newParent){
 async function  deleteFolder(name, nestedLocation){
 
 
-
     const deletingFolder = await prisma.folder.findUnique({
       where:{name: name}
     })
 
-    const mainFolder = await prisma.mainFolder.findUnique({
-      where:{name: nestedLocation}
-    })
-
-    // Focus here tomorrow
-
-    if(mainFolder){
-    await prisma.folder.updateMany({
-      where:{parentId: deletingFolder.parentId},
-      data:{
-        MainFolderName: nestedLocation 
-      }
-    })
-
-    } else{
+      // it updates eveything but the folders thatare actually in the deletingFolders
       await prisma.folder.updateMany({
         where:{parentId:  deletingFolder.parentId},
         data:{
-          parentId: nestedLocation
-        }
-      })
-  }
-
-
-    await prisma.folder.update({
-        where:{name: name},
-        data: {
-          parentFolder: {disconnect:true},
-          MainFolder: {disconnect:true},
-
+          parentId: Number(nestedLocation)
         }
       })
 

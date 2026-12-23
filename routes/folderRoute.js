@@ -39,9 +39,9 @@ router.get('/update', async(req, res, next)=>{
 
 
 router.post('/create', async(req, res, next)=>{
-      
+      const user = await req.user
       const {name, location} = req.body
-      db.createFolder(name, location)
+      db.createFolder(name, location, user.name)
       res.redirect('/folder')
 })
 
@@ -49,8 +49,10 @@ router.post('/create', async(req, res, next)=>{
 // My work currently here
 router.post('/update', async(req, res, next)=>{
       const {oldName, newName, newLocation} = req.body
-
-      await db.updateFolder(oldName, newName, newLocation)
+      if(!newName){
+            await db.updateFolder(oldName, oldName, newLocation)
+      } else {
+            await db.updateFolder(oldName, newName, newLocation)}
       res.redirect('/folder')
 })
 
