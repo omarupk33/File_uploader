@@ -97,9 +97,9 @@ async function  deleteFolder(name, nestedLocation){
       where:{name: name}
     })
 
-      // it updates eveything but the folders thatare actually in the deletingFolders
+    
       await prisma.folder.updateMany({
-        where:{parentId:  deletingFolder.parentId},
+        where:{parentId:  Number(deletingFolder.id)},
         data:{
           parentId: Number(nestedLocation)
         }
@@ -116,37 +116,50 @@ async function  deleteFolder(name, nestedLocation){
 
 // Files
 
-async function createFile(name, parentName){
-    const file = await prisma.file.create({
-        data:{
-          name:name
+async function createFile(name, parentFolder, mainFolder){
+
+  if(parentFolder !== mainFolder){
+
+  await prisma.file.create({
+  data:{
+    name: name,
+    parentId: Number(parentFolder),
+    MainFolderName: mainFolder
+  }})
+} else {
+  await prisma.file.create({
+  data:{
+    name: name,
+    MainFolderName: mainFolder
+  }})
+}
+
+}
+
+
+
+async function updateFile(oldName, newName, newParent){
+
+    await prisma.file.update({
+        where:{name: oldName},
+        data: {name:newName,
+          parentFolder: {disconnect:true},
         }
       })
-    
-    const parent = await prisma.folder.findUnique({
-      where:{name:parentName}
-    })
 
-    parent.file.push(file)
+    await prisma.file.update({
+        where:{name: newName},
+        data: {
+          parentId: Number(newParent)
+        }
+    }) 
 }
 
+async function  deleteFile(name){
 
-
-async function  deleteFile(name, parentName){
-    
-    const parent = await prisma.folder.findUnique({
-      where:{name: parentName}
-    })
-
-    parent.file = parent.file.filter((file => file.name !== name))
-}
-
-
-
-async function  updateFile(oldFile, newFile, parentName){
-
-   await deleteFile(oldFile, parentName)
-   await createFile(newFile, parentName)
+    await prisma.folder.delete({
+        where:{name: name},
+      })
 }
 
 
@@ -161,6 +174,4 @@ module.exports = {addUser, findUser, findMainFolder,
   deleteFolder, updateFile, updateFolder,
   allFolders
 }
-
-
 
