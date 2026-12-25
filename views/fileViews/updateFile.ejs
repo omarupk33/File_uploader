@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h1>
+        Create File
+    </h1>
+
+    <form action="/file/update" method="POST">
+
+    <br>Folder to update:
+    <br><select name="oldName" id="oldName">
+    <% for(file of allFiles){%>
+    <option value="<%=file.name%>"><%=file.name%></option>
+    <%}%>
+    </select>
+
+    <br>File's New Name:
+    <br><input type="text" name="newName">
+
+    <br>New Location:
+    <br><select name="newLocation" id="newLocation">
+        <option value="<%=user.name%>"> <%=user.name%> </option>
+    <% for(file of allFiles){%>
+    <option value="<%=file.id%>"><%=file.name%></option>
+    <%}%>
+    </select>
+    <br><br><input type="submit" value="Submit">
+    </form>
+
+    <form action="/file/update/delete" method="POST">
+        <br>Files to delete:
+        <br><select name="deleteFile" id="deleteFile">
+        <% for(files of allFiles){%>
+        <option value="<%=file.name%>"><%=file.name%></option>
+        <%}%>
+        <input type="submit" value="Delete File">
+    </form>
+
+
+</body>
+</html>

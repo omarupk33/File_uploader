@@ -8,8 +8,8 @@ const upload = multer({ dest: 'uploads/' })
 router.get('/', async(req, res, next)=>{
       const user = await req.user
 
-      const mainFolder = await db.findMainFolder(user.name)
-      res.render('folder', {mainFolder: mainFolder})
+      const mainFolder = await db.findFiles(user.name)
+      res.render('folderViews/folder', {mainFolder: mainFolder})
 })
 
 // const uploadMiddleware = upload.fields([{ name: 'avatar', maxCount: 1 },
@@ -24,7 +24,7 @@ router.get('/', async(req, res, next)=>{
 router.get('/create', async(req, res, next)=>{
       const user = await req.user
       const allFolders = await db.allFolders()
-      res.render('createFolder', {allFolders: allFolders, user:user})
+      res.render('folderViews/createFolder', {allFolders: allFolders, user:user})
 })
 
 
@@ -33,7 +33,7 @@ router.get('/update', async(req, res, next)=>{
       const user = await req.user
       const allFolders = await db.allFolders()
 
-      res.render('updateFolder', {allFolders: allFolders, user: user})
+      res.render('folderViews/updateFolder', {allFolders: allFolders, user: user})
 })
 
 
@@ -42,7 +42,7 @@ router.post('/create', async(req, res, next)=>{
       const user = await req.user
       const {name, location} = req.body
       db.createFolder(name, location, user.name)
-      res.redirect('/folder')
+      res.redirect('folderViews/folder')
 })
 
 // Add previously added context to the inputs
@@ -50,17 +50,17 @@ router.post('/create', async(req, res, next)=>{
 router.post('/update', async(req, res, next)=>{
       const {oldName, newName, newLocation} = req.body
       if(!newName){
-            await db.updateFolder(oldName, oldName, newLocation)
+            await db.updateFile(oldName, oldName, newLocation)
       } else {
-            await db.updateFolder(oldName, newName, newLocation)}
-      res.redirect('/folder')
+            await db.updateFile(oldName, newName, newLocation)}
+      res.redirect('folderViews/folder')
 })
 
 
 router.post('/update/delete', async(req, res, next)=>{
       const {deleteFolder, nestedNewLocation} = req.body
-      await db.deleteFolder(deleteFolder, nestedNewLocation)
-       res.redirect('/folder')
+      await db.deleteFile(deleteFolder)
+       res.redirect('folderViews/folder')
 })
 
 

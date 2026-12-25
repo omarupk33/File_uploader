@@ -155,9 +155,8 @@ async function updateFile(oldName, newName, newParent){
     }) 
 }
 
-async function  deleteFile(name){
-
-    await prisma.folder.delete({
+async function  deleteFile(name){  
+    await prisma.file.delete({
         where:{name: name},
       })
 }
@@ -169,9 +168,14 @@ async function allFolders(){
 } 
 
 
+async function allFiles(){
+  let allFiles = await prisma.file.findMany()
+  return allFiles
+} 
+
+
 module.exports = {addUser, findUser, findMainFolder,
-  createFolder, createFile, deleteFile, 
-  deleteFolder, updateFile, updateFolder,
-  allFolders
+  createFolder, deleteFolder, updateFolder,
+  allFolders, createFile, deleteFile, updateFile
 }
 

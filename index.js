@@ -5,6 +5,8 @@ const {app} = require('./lib/prisma.js')
 const loginRoute = require('./routes/loginRoute')
 const registerRoute = require('./routes/registerRoute')
 const folderRoute = require('./routes/folderRoute')
+const fileRoute = require('./routes/fileRoute')
+
 
 
 const express = require('express')
@@ -25,6 +27,8 @@ app.use(passport.session());
 app.use('/login', loginRoute)
 app.use('/register', registerRoute)
 app.use('/folder', folderRoute)
+app.use('/file', fileRoute)
+
 
 app.get('/logout', (req, res, next)=>{
     req.logOut((err)=>{

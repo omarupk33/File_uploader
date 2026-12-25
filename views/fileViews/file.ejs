@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<title>Index</title>
+
+</head>
+<body>
+
+    <h1>Hellos and files</h1>
+
+   <% if(mainFolder){%>
+   <ul>
+<li>
+<%= Object.entries(mainFolder) %>
+
+</li>
+   </ul>
+
+
+  <%}else{ %>
+  <h1>Hello Stranger</h1> 
+  <h2>Sign in so you can upload</h2>
+  <%}%>
+</body>
+</html>
