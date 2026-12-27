@@ -9,13 +9,14 @@
 
     <h1>Hellos and files</h1>
 
-   <% if(mainFolder){%>
+   <% if(allFiles){%>
    <ul>
+   <% for(file of allFiles){ %>
 <li>
-<%= Object.entries(mainFolder) %>
-
+<%= file.name %>
 </li>
    </ul>
+<%}%>
 
 
   <%}else{ %>

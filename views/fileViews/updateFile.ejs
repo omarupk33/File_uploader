@@ -5,12 +5,12 @@
 </head>
 <body>
     <h1>
-        Create File
+        Update File
     </h1>
 
     <form action="/file/update" method="POST">
 
-    <br>Folder to update:
+    <br>File to update:
     <br><select name="oldName" id="oldName">
     <% for(file of allFiles){%>
     <option value="<%=file.name%>"><%=file.name%></option>
@@ -33,9 +33,10 @@
     <form action="/file/update/delete" method="POST">
         <br>Files to delete:
         <br><select name="deleteFile" id="deleteFile">
-        <% for(files of allFiles){%>
+        <% for(file of allFiles){%>
         <option value="<%=file.name%>"><%=file.name%></option>
         <%}%>
+        </select>
         <input type="submit" value="Delete File">
     </form>
 

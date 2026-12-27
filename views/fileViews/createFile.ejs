@@ -15,8 +15,8 @@
     <br><select name="location" id="location">
 
     <option value="<%= user.name%>"> <%=user.name%> </option>
-    <% for(file of allFiles){%>
-    <option value="<%=file.id%>"><%=file.name%></option>
+    <% for(folder of allFolders){%>
+    <option value="<%=folder.id%>"><%=folder.name%></option>
     <%}%>
     </select>
     <br><br><input type="submit" value="Submit">

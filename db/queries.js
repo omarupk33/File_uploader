@@ -96,7 +96,6 @@ async function  deleteFolder(name, nestedLocation){
     const deletingFolder = await prisma.folder.findUnique({
       where:{name: name}
     })
-
     
       await prisma.folder.updateMany({
         where:{parentId:  Number(deletingFolder.id)},
@@ -124,13 +123,15 @@ async function createFile(name, parentFolder, mainFolder){
   data:{
     name: name,
     parentId: Number(parentFolder),
-    MainFolderName: mainFolder
+    MainFolderName: mainFolder,
+    content:name
   }})
 } else {
   await prisma.file.create({
   data:{
     name: name,
-    MainFolderName: mainFolder
+    MainFolderName: mainFolder,
+    content:name
   }})
 }
 
@@ -176,6 +177,6 @@ async function allFiles(){
 
 module.exports = {addUser, findUser, findMainFolder,
   createFolder, deleteFolder, updateFolder,
-  allFolders, createFile, deleteFile, updateFile
+  allFolders, createFile, deleteFile, updateFile, allFiles
 }
 
