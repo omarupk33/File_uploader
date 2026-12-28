@@ -11,6 +11,15 @@ router.get('/', async(req, res, next)=>{
       res.render('fileViews/file', {allFiles: allFiles})
 })
 
+
+router.get('/details/:name', async(req, res, next)=>{
+
+      console.log(req.params.name)
+      const details = await db.fileDetails(req.params.name)
+      res.render('fileViews/details', {details:details})
+})
+
+
 // const uploadMiddleware = upload.fields([{ name: 'avatar', maxCount: 1 },
 //        { name: 'gallery', maxCount: 8 }])
 // router.post('/', uploadMiddleware, async(req, res, next)=>{
@@ -25,6 +34,7 @@ router.get('/create', async(req, res, next)=>{
       const allFiles = await db.allFiles()
       res.render('fileViews/createFile', {allFiles: allFiles, user:user})
 })
+
 
 
 

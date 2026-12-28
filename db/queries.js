@@ -175,8 +175,18 @@ async function allFiles(){
 } 
 
 
+async function fileDetails(name){
+  let detailed = await prisma.file.findUnique({where:{name:name}})
+  return detailed 
+}
+
+// Update schema and add size, and update time 
+async function updateSizeFolders(){}
+
+
 module.exports = {addUser, findUser, findMainFolder,
   createFolder, deleteFolder, updateFolder,
-  allFolders, createFile, deleteFile, updateFile, allFiles
+  allFolders, createFile, deleteFile, updateFile,
+  allFiles, fileDetails
 }
 

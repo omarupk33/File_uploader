@@ -13,7 +13,12 @@
    <ul>
    <% for(file of allFiles){ %>
 <li>
-<%= file.name %>
+<div>
+   <h3>
+      <%= file.name %>
+   </h3>
+   <a href="file/details/<%= file.name %>">Details</a>
+</div>
 </li>
    </ul>
 <%}%>
