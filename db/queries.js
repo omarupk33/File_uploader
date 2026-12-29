@@ -37,7 +37,8 @@ async function findUser(email){
 
 async function findMainFolder(searchName){
     const mainFolder = await prisma.mainFolder.findUnique({
-        where:{name: searchName}
+        where:{name: searchName},
+        include:{subFolders: true}
       })
 
     return mainFolder 
@@ -111,63 +112,13 @@ async function  deleteFolder(name, nestedLocation){
 
 }
 
-
-
-// Files
-
-async function createFile(name, parentFolder, mainFolder){
-
-  if(parentFolder !== mainFolder){
-
-  await prisma.file.create({
-  data:{
-    name: name,
-    parentId: Number(parentFolder),
-    MainFolderName: mainFolder,
-    content:name
-  }})
-} else {
-  await prisma.file.create({
-  data:{
-    name: name,
-    MainFolderName: mainFolder,
-    content:name
-  }})
-}
-
-}
-
-
-
-async function updateFile(oldName, newName, newParent){
-
-    await prisma.file.update({
-        where:{name: oldName},
-        data: {name:newName,
-          parentFolder: {disconnect:true},
-        }
-      })
-
-    await prisma.file.update({
-        where:{name: newName},
-        data: {
-          parentId: Number(newParent)
-        }
-    }) 
-}
-
-async function  deleteFile(name){  
-    await prisma.file.delete({
-        where:{name: name},
-      })
-}
-
-
 async function allFolders(){
   let allNestedFolders = await prisma.folder.findMany()
   return allNestedFolders
 } 
 
+
+// Files
 
 async function allFiles(){
   let allFiles = await prisma.file.findMany()
@@ -184,9 +135,59 @@ async function fileDetails(name){
 async function updateSizeFolders(){}
 
 
+// async function createFile(name, parentFolder, mainFolder){
+
+//   if(parentFolder !== mainFolder){
+
+//   await prisma.file.create({
+//   data:{
+//     name: name,
+//     parentId: Number(parentFolder),
+//     MainFolderName: mainFolder,
+//     content:name
+//   }})
+// } else {
+//   await prisma.file.create({
+//   data:{
+//     name: name,
+//     MainFolderName: mainFolder,
+//     content:name
+//   }})
+// }
+
+// }
+
+
+
+// async function updateFile(oldName, newName, newParent){
+
+//     await prisma.file.update({
+//         where:{name: oldName},
+//         data: {name:newName,
+//           parentFolder: {disconnect:true},
+//         }
+//       })
+
+//     await prisma.file.update({
+//         where:{name: newName},
+//         data: {
+//           parentId: Number(newParent)
+//         }
+//     }) 
+// }
+
+// async function  deleteFile(name){  
+//     await prisma.file.delete({
+//         where:{name: name},
+//       })
+// }
+
+
+
+
+
 module.exports = {addUser, findUser, findMainFolder,
   createFolder, deleteFolder, updateFolder,
-  allFolders, createFile, deleteFile, updateFile,
-  allFiles, fileDetails
+  allFolders,allFiles, fileDetails
 }
 

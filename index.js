@@ -5,7 +5,6 @@ const {app} = require('./lib/prisma.js')
 const loginRoute = require('./routes/loginRoute')
 const registerRoute = require('./routes/registerRoute')
 const folderRoute = require('./routes/folderRoute')
-const fileRoute = require('./routes/fileRoute')
 
 
 
@@ -27,7 +26,6 @@ app.use(passport.session());
 app.use('/login', loginRoute)
 app.use('/register', registerRoute)
 app.use('/folder', folderRoute)
-app.use('/file', fileRoute)
 
 
 app.get('/logout', (req, res, next)=>{
@@ -40,25 +38,26 @@ app.get('/logout', (req, res, next)=>{
 })
 
 
+
+
+
 app.get('/', async(req, res, next)=>{
 
     res.render('index', {user: await req.user})
 
 })
 
-
-
-app.get('/upload', async (req, res, next)=>{
+// app.get('/upload', async (req, res, next)=>{
     
-    const user = await req.user
+//     const user = await req.user
     
-    if(user){
-        res.send('protected')
-        return
-    }
+//     if(user){
+//         res.send('protected')
+//         return
+//     }
     
-    res.send('You are not logged in dawg')
-})
+//     res.send('You are not logged in dawg')
+// })
 
 
 
