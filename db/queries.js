@@ -117,6 +117,28 @@ async function allFolders(){
   return allNestedFolders
 } 
 
+async function openMainFolders(){
+  let allNestedFolders = await prisma.folder.findMany({
+    where:{parentId: null}
+  })
+  return allNestedFolders
+} 
+
+
+async function openFolders(name){
+
+
+  const parent = await prisma.folder.findUnique({
+    where:{name: name}
+  })
+ 
+  let allNestedFolders = await prisma.folder.findMany({
+    where:{ parentId: parent.id}
+  })
+
+
+  return allNestedFolders
+} 
 
 // Files
 
@@ -188,6 +210,7 @@ async function updateSizeFolders(){}
 
 module.exports = {addUser, findUser, findMainFolder,
   createFolder, deleteFolder, updateFolder,
-  allFolders,allFiles, fileDetails
+  allFolders,allFiles, fileDetails, openFolders,
+  openMainFolders
 }
 

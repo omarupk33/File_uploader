@@ -11,9 +11,9 @@
     <input type="file" name="avatar" onchange="this.form.submit()" />
   </form>
 
-   <% if(mainFolder){%>
+   <% if(nestedInMain){%>
    <ul>
-    <% for(subFolder of mainFolder.subFolders){%>
+    <% for(subFolder of nestedInMain){%>
 <li>
    <%= subFolder.name%>
    <form action="/folder/<%=subFolder.name%>"><button type="submit">Open</button></form>
