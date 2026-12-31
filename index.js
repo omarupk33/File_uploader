@@ -20,15 +20,17 @@ initializePassport(passport)
 app.use(passport.initialize());
 app.use(passport.session());
 
-
-
+function isAuthenticated(req, res, next) {
+  if (req.isAuthenticated && req.isAuthenticated()) return next();
+  res.redirect('/login');
+}
 
 app.use('/login', loginRoute)
 app.use('/register', registerRoute)
-app.use('/folder', folderRoute)
+app.use('/folder',isAuthenticated ,folderRoute)
 
 
-app.get('/logout', (req, res, next)=>{
+app.get('/logout',(req, res, next)=>{
     req.logOut((err)=>{
         if(err){
             throw Error(`Logout Error: ${err}`)

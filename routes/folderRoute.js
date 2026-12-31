@@ -13,31 +13,6 @@ router.get('/', async(req, res, next)=>{
 })
 
 
-router.get('/:name', upload.single('avatar'),async function(req, res, next){
-      const user = await req.user
-      
-      // Error here when getting create and update Route
-      const nestedFolders = await db.openFolders(req.params.name)
-      // res.render('folderViews/folder',
-      // {mainFolder: mainFolder, files: req.files})
-      res.render('folderViews/opened', {nestedFolders: nestedFolders, files: req.files})
-})
-
-// router.post('/:name', upload.single('avatar'),async function(req, res, next){
-//       const user = await req.user
-
-//       const mainFolder = await db.findMainFolder(user.name)
-//       // res.render('folderViews/folder',
-//       // {mainFolder: mainFolder, files: req.files})
-//       res.send('fdhle')
-// })
-
-
-// router.post('/upload', upload.single('avatar'), function (req, res, next) {
-//       console.log(req.file, req.body)
-//       res.json(req.files);
-// })
-
 
 router.get('/create', async(req, res, next)=>{
       const user = await req.user
@@ -79,6 +54,20 @@ router.post('/update/delete', async(req, res, next)=>{
       const {deleteFolder, nestedNewLocation} = req.body
       await db.deleteFile(deleteFolder)
        res.redirect('/folder')
+})
+
+router.get('/:name', async function(req, res, next){
+
+      const nestedFolders = await db.openFolders(req.params.name)
+      res.render('folderViews/opened', {nestedFolders: nestedFolders, files: req.files})
+})
+
+router.post('/:name', upload.single('avatar'), function (req, res, next){
+      console.log(req.file)
+      
+      db.createFile(req.file)
+
+      res.redirect(`/folders/${encodeURIComponent(req.params.name)}`);
 })
 
 

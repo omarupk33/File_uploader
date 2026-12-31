@@ -157,52 +157,57 @@ async function fileDetails(name){
 async function updateSizeFolders(){}
 
 
-// async function createFile(name, parentFolder, mainFolder){
+async function createFile(fileObj, parentFolder, mainFolder){
 
-//   if(parentFolder !== mainFolder){
+  if(parentFolder !== mainFolder){
 
-//   await prisma.file.create({
-//   data:{
-//     name: name,
-//     parentId: Number(parentFolder),
-//     MainFolderName: mainFolder,
-//     content:name
-//   }})
-// } else {
-//   await prisma.file.create({
-//   data:{
-//     name: name,
-//     MainFolderName: mainFolder,
-//     content:name
-//   }})
-// }
+  await prisma.file.create({
+  data:{
+    name: fileObj.originalname,
+    path: fileObj.path,
+    type:fileObj.mimetype,
+    size:fileObj.size,
+    parentId: Number(parentFolder),
+    MainFolderName: mainFolder,
+    content:name
+  }})
+} else {
+  await prisma.file.create({
+  data:{
+    name: fileObj.originalname,
+    path: fileObj.path,
+    type:fileObj.mimetype,
+    size:fileObj.size,
+    MainFolderName: mainFolder,
+    content:name
+  }})
+}
 
-// }
+}
 
 
+async function updateFile(oldName, newName, newParent){
 
-// async function updateFile(oldName, newName, newParent){
+    await prisma.file.update({
+        where:{name: oldName},
+        data: {name:newName,
+          parentFolder: {disconnect:true},
+        }
+      })
 
-//     await prisma.file.update({
-//         where:{name: oldName},
-//         data: {name:newName,
-//           parentFolder: {disconnect:true},
-//         }
-//       })
+    await prisma.file.update({
+        where:{name: newName},
+        data: {
+          parentId: Number(newParent)
+        }
+    }) 
+}
 
-//     await prisma.file.update({
-//         where:{name: newName},
-//         data: {
-//           parentId: Number(newParent)
-//         }
-//     }) 
-// }
-
-// async function  deleteFile(name){  
-//     await prisma.file.delete({
-//         where:{name: name},
-//       })
-// }
+async function  deleteFile(name){  
+    await prisma.file.delete({
+        where:{name: name},
+      })
+}
 
 
 

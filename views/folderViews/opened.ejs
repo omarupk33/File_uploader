@@ -7,11 +7,11 @@
 </head>
 <body>
 
-  <form action="/" method="POST" enctype="multipart/form-data">
+  <form action="/folder/upload" method="POST" enctype="multipart/form-data">
     <input type="file" name="avatar" onchange="this.form.submit()" />
   </form>
-<p>Change it so my folders only hold their files</p>
-   <% if(nestedFolders){%>
+
+   <% if(nestedFolders.length !== 0){%>
    <ul>
     <% for(subFolder of nestedFolders){%>
 <li>
@@ -21,6 +21,8 @@
 <%}%>
    </ul>
 
-<%}%>
+<% } else { %> 
+   <p>No Files or folders</p>
+<% } %>
 </body>
 </html>

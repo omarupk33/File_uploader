@@ -47,7 +47,7 @@ async function registerControllerPost(req, res, next){
     const hashedPassword =  await bcrypt.hash(password, 10)
     db.addUser(name, email, hashedPassword)
     
-    res.redirect('/')
+    res.redirect('/login')
     }
     catch(error){
       console.error(error)
