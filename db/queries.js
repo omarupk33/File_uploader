@@ -127,6 +127,7 @@ async function openMainFolders(){
 
 async function openFolders(name){
 
+  console.log(name)
 
   const parent = await prisma.folder.findUnique({
     where:{name: name}
@@ -142,11 +143,26 @@ async function openFolders(name){
 
 // Files
 
-async function allFiles(){
-  let allFiles = await prisma.file.findMany()
-  return allFiles
+async function openMainFiles(){
+  let allNestedFiles = await prisma.file.findMany({
+    where:{parentId: null}
+  })
+  return allNestedFiles
 } 
 
+async function openFiles(name){
+  console.log(name)
+  const parent = await prisma.folder.findUnique({
+    where:{name: name}
+  })
+ 
+  let allNestedFiles = await prisma.file.findMany({
+    where:{ parentId: parent.id}
+  })
+
+
+  return allNestedFiles
+} 
 
 async function fileDetails(name){
   let detailed = await prisma.file.findUnique({where:{name:name}})
@@ -156,11 +172,10 @@ async function fileDetails(name){
 // Update schema and add size, and update time 
 async function updateSizeFolders(){}
 
-
+// An error here
 async function createFile(fileObj, parentFolder, mainFolder){
 
-  if(parentFolder !== mainFolder){
-
+  if(parentFolder){
   await prisma.file.create({
   data:{
     name: fileObj.originalname,
@@ -215,7 +230,7 @@ async function  deleteFile(name){
 
 module.exports = {addUser, findUser, findMainFolder,
   createFolder, deleteFolder, updateFolder,
-  allFolders,allFiles, fileDetails, openFolders,
-  openMainFolders
+  allFolders, openFiles, fileDetails, openFolders,
+  openMainFolders, createFile, openMainFiles, openFiles
 }
 
