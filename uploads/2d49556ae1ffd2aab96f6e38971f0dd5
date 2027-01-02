@@ -1,0 +1,55 @@
+const theBody = document.body
+
+// Search for a function that calls a timer 
+
+function timer(minutes = 1){
+    let secondsLeft = 60* minutes; // Set initial time in seconds
+    const timerInterval = setInterval(() => {
+    secondsLeft--; // Decrement the time
+    // Update the display (e.g., an HTML element)
+    document.getElementById('timerDisplay').textContent = secondsLeft;
+    if (secondsLeft <= 0) {
+        clearInterval(timerInterval); // Stop the interval when time runs out
+        console.log("Timer finished!");
+        // Perform actions when the timer ends
+    }
+    }, 1000);
+}
+
+// Set it on 25 min
+// Waiting for internet connection
+
+
+// Create a container that has the program in it
+const tomo_container = document.createElement('div')
+tomo_container.id = 'tomo_container'
+
+// Timer 
+// It's the circle that has the timer in it
+const timer_clock = document.createElement('div')
+timer_clock.id = 'timer_clock'
+
+timer_clock.textContent = '67'
+
+// Create buttons that changes the timer
+const btn_25m = document.createElement('button')
+btn_25m.id = 'btn_25'
+btn_25m.textContent = '25 mins? Noobie '
+
+const btn_50m = document.createElement('button')
+btn_50m.id = 'btn_50'
+btn_50m.textContent = '50 mins? fire!! '
+
+const btn_rest = document.createElement('button')
+btn_rest.id = 'btn_rest'
+btn_rest.textContent = 'rest time? loser'
+
+// Use if statements to customize more   
+// Waiting for internet connection
+
+tomo_container.appendChild(timer_clock)
+tomo_container.appendChild(btn_25m)
+tomo_container.appendChild(btn_50m)
+tomo_container.appendChild(btn_rest)
+
+theBody.appendChild(tomo_container)

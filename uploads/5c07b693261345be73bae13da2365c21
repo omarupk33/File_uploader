@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="tomodoro.js" defer></script>
+    <link rel="stylesheet" href="stylesheet.css">
+    <title>Click me</title>
+</head>
+<body>
+    <!-- <audio id="myAudio" src="my-mom-is-kinda-homeless.mp3"></audio>
+    <button id="uniButton">Click Me</button>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<img src="image.png" alt="pic" id="myImage"> -->
+
+</body>
+</html>

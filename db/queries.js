@@ -127,18 +127,16 @@ async function openMainFolders(){
 
 async function openFolders(name){
 
-  console.log(name)
 
   const parent = await prisma.folder.findUnique({
     where:{name: name}
   })
- 
+
   let allNestedFolders = await prisma.folder.findMany({
     where:{ parentId: parent.id}
   })
-
-
   return allNestedFolders
+  
 } 
 
 // Files
@@ -160,7 +158,6 @@ async function openFiles(name){
     where:{ parentId: parent.id}
   })
 
-
   return allNestedFiles
 } 
 
@@ -172,31 +169,35 @@ async function fileDetails(name){
 // Update schema and add size, and update time 
 async function updateSizeFolders(){}
 
-// An error here
+
 async function createFile(fileObj, parentFolder, mainFolder){
 
-  if(parentFolder){
-  await prisma.file.create({
-  data:{
-    name: fileObj.originalname,
-    path: fileObj.path,
-    type:fileObj.mimetype,
-    size:fileObj.size,
-    parentId: Number(parentFolder),
-    MainFolderName: mainFolder,
-    content:name
-  }})
-} else {
-  await prisma.file.create({
-  data:{
-    name: fileObj.originalname,
-    path: fileObj.path,
-    type:fileObj.mimetype,
-    size:fileObj.size,
-    MainFolderName: mainFolder,
-    content:name
-  }})
-}
+  console.log(parentFolder)
+  console.log(mainFolder)
+
+
+//   if(Boolean(parentFolder)){
+//   await prisma.file.create({
+//   data:{
+//     name: fileObj.originalname,
+//     path: fileObj.path,
+//     type:fileObj.mimetype,
+//     size:fileObj.size,
+//     parentId: Number(parentFolder),
+//     MainFolderName: mainFolder,
+//     content:name
+//   }})
+// } else {
+//   await prisma.file.create({
+//   data:{
+//     name: fileObj.originalname,
+//     path: fileObj.path,
+//     type: fileObj.mimetype,
+//     size: fileObj.size,
+//     MainFolderName: mainFolder,
+//     content:name
+//   }})
+// }
 
 }
 
